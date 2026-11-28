@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft - ZUNADAM</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #000;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    height: 82px;
+    background: #080808;
+    border-bottom: 1px solid #292929;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.logo-icon {
+    background: white;
+    color: black;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+}
+
+.moon {
+    font-size: 27px;
+}
+
+main {
+    width: 86%;
+    max-width: 1220px;
+    margin: 22px auto;
+}
+
+.card {
+    background: #0b0b0b;
+    border: 1px solid #292929;
+    border-radius: 30px;
+    padding: 26px;
+    margin-bottom: 25px;
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+/* MINECRAFT ICON */
+.app-icon {
+    width: 136px;
+    height: 136px;
+    flex-shrink: 0;
+    border: 5px solid #8bbcff;
+    border-radius: 30px;
+    background: #2868e9;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(45,110,255,.3);
+}
+
+.minecraft-block {
+    width: 100%;
+    height: 100%;
+    border-radius: 23px;
+    overflow: hidden;
+}
+
+.minecraft-block svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.pill {
+    background: white;
+    color: black;
+    padding: 11px 17px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.pill.dark {
+    background: #292929;
+    color: white;
+}
+
+.version {
+    color: #eee;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.status {
+    display: inline-block;
+    background: #36d477;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 9px;
+}
+
+.download {
+    width: 100%;
+    min-height: 78px;
+    margin: 28px 0 17px;
+    background: white;
+    color: black;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 900;
+    transition: .2s;
+}
+
+.download:hover {
+    background: #ddd;
+    transform: translateY(-2px);
+}
+
+.notice {
+    background: #101010;
+    border: 1px solid #303030;
+    border-radius: 22px;
+    padding: 20px;
+    line-height: 1.8;
+    color: #eee;
+    font-weight: bold;
+}
+
+.guide-title {
+    font-size: 23px;
+    margin-bottom: 17px;
+}
+
+.guide-title small {
+    float: right;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.intro {
+    color: #bbb;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.intro strong {
+    color: #ff9999;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 17px;
+    margin-top: 11px;
+    border: 1px solid #303030;
+    border-radius: 19px;
+    background: #101010;
+    color: #ddd;
+    line-height: 1.6;
+}
+
+.number {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: white;
+    color: black;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.step strong {
+    color: white;
+}
+
+.warning {
+    margin-top: 20px;
+    padding: 17px;
+    border: 1px dashed #555;
+    border-radius: 17px;
+    color: #bbb;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    padding: 25px 10px;
+}
+
+@media(max-width:650px) {
+    header {
+        padding: 0 5%;
+    }
+
+    main {
+        width: 92%;
+    }
+
+    .card {
+        padding: 18px;
+        border-radius: 23px;
+    }
+
+    .app-header {
+        gap: 15px;
+    }
+
+    .app-icon {
+        width: 92px;
+        height: 92px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .pill {
+        font-size: 13px;
+        padding: 9px 12px;
+    }
+
+    .version {
+        font-size: 15px;
+    }
+
+    .download {
+        min-height: 65px;
+        font-size: 19px;
+    }
+
+    .guide-title {
+        font-size: 19px;
+    }
+
+    .step {
+        font-size: 14px;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <span class="logo-icon">⬡</span>
+        ZUNADAM
+    </div>
+    <div class="moon">☾</div>
+</header>
+
+<main>
+
+<!-- THÔNG TIN MINECRAFT -->
+<section class="card">
+
+    <div class="app-header">
+
+        <div class="app-icon">
+            <div class="minecraft-block">
+                <svg viewBox="0 0 160 160"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <defs>
+                        <clipPath id="blockClip">
+                            <rect width="160" height="160" rx="25"/>
+                        </clipPath>
+                        <pattern id="pixelGrid"
+                            width="20" height="20"
+                            patternUnits="userSpaceOnUse">
+                            <path d="M20 0H0V20"
+                                fill="none"
+                                stroke="#000"
+                                stroke-opacity=".12"/>
+                        </pattern>
+                    </defs>
+
+                    <g clip-path="url(#blockClip)">
+
+                        <!-- ĐẤT -->
+                        <rect width="160" height="160"
+                            fill="#95603d"/>
+
+                        <!-- CỎ -->
+                        <rect width="160" height="40"
+                            fill="#54b83c"/>
+
+                        <rect x="0" y="0" width="20" height="20" fill="#75d348"/>
+                        <rect x="20" y="0" width="20" height="20" fill="#65c644"/>
+                        <rect x="40" y="0" width="20" height="20" fill="#479c32"/>
+                        <rect x="60" y="0" width="20" height="20" fill="#76d54b"/>
+                        <rect x="80" y="0" width="20" height="20" fill="#58b83b"/>
+                        <rect x="100" y="0" width="20" height="20" fill="#70ce45"/>
+                        <rect x="120" y="0" width="20" height="20" fill="#4ba532"/>
+                        <rect x="140" y="0" width="20" height="20" fill="#70d34a"/>
+
+                        <!-- ĐẤT PIXEL -->
+                        <rect x="0" y="40" width="40" height="20" fill="#a56c45"/>
+                        <rect x="40" y="40" width="20" height="20" fill="#865431"/>
+                        <rect x="60" y="40" width="40" height="20" fill="#a76c45"/>
+                        <rect x="100" y="40" width="20" height="20" fill="#8d5a37"/>
+                        <rect x="120" y="40" width="40" height="20" fill="#a16a43"/>
+
+                        <rect x="0" y="60" width="20" height="20" fill="#80502f"/>
+                        <rect x="20" y="60" width="40" height="20" fill="#a66e49"/>
+                        <rect x="60" y="60" width="20" height="20" fill="#875633"/>
+                        <rect x="80" y="60" width="40" height="20" fill="#b47a50"/>
+                        <rect x="120" y="60" width="40" height="20" fill="#80502f"/>
+
+                        <rect x="0" y="80" width="40" height="20" fill="#a36b46"/>
+                        <rect x="40" y="80" width="20" height="20" fill="#8a5735"/>
+                        <rect x="60" y="80" width="40" height="20" fill="#a96f48"/>
+                        <rect x="100" y="80" width="40" height="20" fill="#80502f"/>
+                        <rect x="140" y="80" width="20" height="20" fill="#a16a43"/>
+
+                        <rect x="0" y="100" width="20" height="20" fill="#80502f"/>
+                        <rect x="20" y="100" width="40" height="20" fill="#a66c45"/>
+                        <rect x="60" y="100" width="20" height="20" fill="#875431"/>
+                        <rect x="80" y="100" width="40" height="20" fill="#a96f48"/>
+                        <rect x="120" y="100" width="40" height="20" fill="#80502f"/>
+
+                        <rect x="0" y="120" width="40" height="20" fill="#a66d46"/>
+                        <rect x="40" y="120" width="40" height="20" fill="#865331"/>
+                        <rect x="80" y="120" width="40" height="20" fill="#a66c45"/>
+                        <rect x="120" y="120" width="40" height="20" fill="#875431"/>
+
+                        <rect x="0" y="140" width="20" height="20" fill="#80502f"/>
+                        <rect x="20" y="140" width="40" height="20" fill="#a66d46"/>
+                        <rect x="60" y="140" width="40" height="20" fill="#80502f"/>
+                        <rect x="100" y="140" width="40" height="20" fill="#a66d46"/>
+                        <rect x="140" y="140" width="20" height="20" fill="#80502f"/>
+
+                        <!-- ĐÁ -->
+                        <rect x="20" y="40" width="20" height="20" fill="#aaa9a5"/>
+                        <rect x="80" y="100" width="20" height="20" fill="#aaa9a5"/>
+
+                        <!-- LƯỚI PIXEL -->
+                        <rect width="160" height="160"
+                            fill="url(#pixelGrid)"/>
+
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <div>
+            <h1>Minecraft</h1>
+
+            <div class="pills">
+                <span class="pill">Powered by ZUNADAM</span>
+                <span class="pill dark">Dung lượng tùy tệp</span>
+            </div>
+
+            <div class="version">
+                <span class="status"></span>
+                PHIÊN BẢN MỚI NHẤT
+            </div>
+        </div>
+
+    </div>
+
+    <!-- THAY LINK TẢI TẠI ĐÂY -->
+    <a class="download" href="YOUR_DOWNLOAD_LINK">
+        ↓ &nbsp; TẢI XUỐNG NGAY
+    </a>
+
+    <div class="notice">
+        <p>• Hãy kiểm tra phiên bản trước khi cài đặt.</p>
+        <br>
+        <p>• Nếu đã có phiên bản cũ, hãy sao lưu dữ liệu trước khi cập nhật.</p>
+    </div>
+
+</section>
+
+<!-- HƯỚNG DẪN TIN CẬY -->
+<section class="card">
+
+    <h2 class="guide-title">
+        ♧ Hướng Dẫn Tin Cậy Ứng Dụng
+        <small>Sau khi cài</small>
+    </h2>
+
+    <p class="intro">
+        Sau khi cài trực tiếp, app
+        <strong>chưa mở được ngay</strong>
+        vì iOS chặn nhà phát triển chưa được tin cậy.
+        Làm theo các bước sau:
+    </p>
+
+    <div class="step">
+        <span class="number">1</span>
+        <div>
+            <strong>Chờ app tải xong</strong>
+            — icon App hiện đầy đủ ngoài màn hình chính.
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="number">2</span>
+        <div>
+            Mở <strong>Cài đặt</strong> →
+            <strong>Cài đặt chung</strong>.
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="number">3</span>
+        <div>
+            Kéo xuống, chọn
+            <strong>VPN &amp; Quản lý thiết bị</strong>
+            (iOS cũ: <strong>Quản lý thiết bị</strong>).
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="number">4</span>
+        <div>
+            Bấm vào tên nhà phát triển trong mục
+            <strong>Ứng dụng doanh nghiệp</strong>.
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="number">5</span>
+        <div>
+            Bấm <strong>Tin cậy</strong> →
+            xác nhận <strong>Tin cậy</strong> lần nữa.
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="number">6</span>
+        <div>
+            Quay lại màn hình chính, mở
+            <strong>App</strong> và nhập key là xong.
+        </div>
+    </div>
+
+    <div class="warning">
+        Nếu chưa thấy mục
+        <strong>"VPN &amp; Quản lý thiết bị"</strong>,
+        hãy chờ app tải xong 100% rồi mở lại Cài đặt.
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    © 2026 Zunadam mod. All rights reserved.
+</footer>
+
+</body>
+</html>
