@@ -4,10 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-<title>Hello Zunadam</title>
-<link rel="icon" type="image/png" href="avatar.png">
-<link rel="apple-touch-icon" href="avatar.png">
-
+<title> Zunadam</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">
 <style>
 :root {
     --blue:#444;
@@ -478,9 +476,7 @@ footer {
 <!-- LOADING -->
 <div id="loadingScreen">
     <div class="loading-content">
-
         <div class="loading-avatar-container">
-
             <svg class="loading-ring" viewBox="0 0 120 120">
                 <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
                 <circle class="ring-progress" id="ringProgress" cx="60" cy="60" r="54"></circle>
@@ -490,15 +486,108 @@ footer {
                  alt="Logo Zunadam"
                  class="loading-avatar"
                  onerror="this.style.display='none'">
-
         </div>
 
         <h1 class="loading-title">Zunadam Mod</h1>
         <p class="loading-subtitle" id="loadingStatus">Đang khởi động...</p>
-
     </div>
 </div>
 
+<style>
+    #loadingScreen {
+        position: fixed;
+        inset: 0;
+        background-color: #ffffff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .loading-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .loading-avatar-container {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+    .loading-ring {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+        fill: none;
+        stroke: #e5e7eb;
+        stroke-width: 4;
+    }
+
+    .ring-progress {
+        fill: none;
+        stroke: #374151;
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-dasharray: 339.29;
+        stroke-dashoffset: 339.29;
+        transition: stroke-dashoffset 0.3s ease;
+    }
+
+    .loading-avatar {
+        width: 98px;
+        height: 98px;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        background-color: #ffffff;
+    }
+
+    .loading-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: #111827;
+        margin: 0 0 6px 0;
+        letter-spacing: -0.5px;
+    }
+
+    .loading-subtitle {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0;
+    }
+</style>
+
+<script>
+    const ring = document.getElementById('ringProgress');
+    const statusText = document.getElementById('loadingStatus');
+    const circumference = 2 * Math.PI * 54;
+    let progress = 0;
+
+    const interval = setInterval(() => {
+        progress += 5;
+        const offset = circumference - (progress / 100) * circumference;
+        ring.style.strokeDashoffset = offset;
+
+        if (progress === 40) statusText.textContent = "Đang tải dữ liệu...";
+        if (progress >= 100) {
+            statusText.textContent = "Hoàn tất!";
+            clearInterval(interval);
+        }
+    }, 80);
+</script>
 <!-- ĐỒNG HỒ -->
 <aside class="hanging-clock">
 
